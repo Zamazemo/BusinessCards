@@ -31,9 +31,9 @@ function rejectCrossSite(request: Request): Response | null {
   if (!site) {
     const origin = request.headers.get("origin");
     if (!origin || origin === "null") {
-      return json({ error: "طلب غير مسموح" }, { status: 403 });
+      return json({ error: "الطلب ده مش مسموح" }, { status: 403 });
     }
     return null;
   }
-  return json({ error: "طلب غير مسموح" }, { status: 403 });
+  return json({ error: "الطلب ده مش مسموح" }, { status: 403 });
 }

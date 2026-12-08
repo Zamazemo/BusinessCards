@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const date = searchParams.get("date")?.trim() ?? "";
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    return json({ error: "تاريخ غير صالح" }, { status: 400 });
+    return json({ error: "التاريخ مش مظبوط" }, { status: 400 });
   }
 
   const booked = await sql<{ slot_at: string }>(

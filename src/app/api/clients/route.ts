@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   const birthday = body.birthday?.trim() || null;
 
   if (!name || !phone) {
-    return json({ error: "الاسم ورقم الموبايل مطلوبان" }, { status: 400 });
+    return json({ error: "الاسم والموبايل مطلوبين" }, { status: 400 });
   }
 
   const existing = await sql<Client>(
@@ -65,6 +65,6 @@ export async function POST(request: Request) {
     );
     return json({ client: created[0], created: true }, { status: 201 });
   } catch {
-    return json({ error: "الرقم مستخدم بالفعل" }, { status: 409 });
+    return json({ error: "الرقم ده متسجل قبل كده" }, { status: 409 });
   }
 }

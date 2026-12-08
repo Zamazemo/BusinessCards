@@ -64,16 +64,16 @@ export function BookingForm() {
       });
       const data = await res.json();
       if (res.status === 401) {
-        setError("سجّل دخولك عشان تحجز");
+        setError("ادخل على حسابك عشان تحجز");
         return;
       }
       if (!res.ok) {
-        setError(data.error || "فشل الحجز");
+        setError(data.error || "الحجز ما تمّش");
         return;
       }
       setDone({ service, slotAt: data.booking.slot_at });
     } catch {
-      setError("حصل خطأ في الشبكة");
+      setError("في مشكلة في النت");
     } finally {
       setLoading(false);
     }
@@ -83,8 +83,8 @@ export function BookingForm() {
     const when = new Date(done.slotAt);
     return (
       <div className="panel rounded-2xl p-6 text-center md:p-8">
-        <p className="text-sm font-semibold text-flame">تم التأكيد</p>
-        <h2 className="mt-3 text-3xl font-bold text-cream">تم الحجز</h2>
+        <p className="text-sm font-semibold text-flame">تمام</p>
+        <h2 className="mt-3 text-3xl font-bold text-cream">الحجز اتأكد</h2>
         <p className="mt-4 text-cream-dim">
           {done.service} —{" "}
           {when.toLocaleString("ar-EG", {
@@ -95,7 +95,7 @@ export function BookingForm() {
             minute: "2-digit",
           })}
         </p>
-        <p className="mt-2 text-sm text-mint">اتعمل تذكير تلقائي قبل الموعد بيوم</p>
+        <p className="mt-2 text-sm text-mint">هيتبعتله تذكير قبل الميعاد بيوم</p>
         <button
           type="button"
           className="btn-primary mt-8 w-full sm:w-auto"
@@ -117,7 +117,7 @@ export function BookingForm() {
     <form onSubmit={onSubmit} className="panel space-y-6 rounded-2xl p-4 md:p-8">
       <div>
         <h1 className="text-2xl font-bold text-cream md:text-3xl">حجز موعد</h1>
-        <p className="mt-2 text-cream-dim">اختار الخدمة والميعاد المتاح.</p>
+        <p className="mt-2 text-cream-dim">اختار الخدمة والميعاد الفاضي.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -136,7 +136,7 @@ export function BookingForm() {
           />
         </label>
         <label className="block space-y-2 text-sm">
-          <span>عيد الميلاد (اختياري)</span>
+          <span>عيد الميلاد (لو حابب)</span>
           <input
             type="date"
             className="input-field"
@@ -182,7 +182,7 @@ export function BookingForm() {
 
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-cream/80">المواعيد المتاحة</p>
+          <p className="text-sm text-cream/80">المواعيد الفاضية</p>
           {selectedLabel ? (
             <span className="font-mono text-xs text-flame">{selectedLabel}</span>
           ) : null}
@@ -211,7 +211,7 @@ export function BookingForm() {
       {error ? <p className="text-sm text-[#8F2D2D]">{error}</p> : null}
 
       <button type="submit" className="btn-primary w-full sm:w-auto" disabled={loading || !selected}>
-        {loading ? "بيتحجز..." : "تأكيد الحجز"}
+        {loading ? "بيحجز..." : "أكّد الحجز"}
       </button>
     </form>
   );

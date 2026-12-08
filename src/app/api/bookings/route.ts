@@ -41,12 +41,12 @@ export async function POST(request: Request) {
   const slotAt = body.slotAt?.trim() ?? "";
 
   if (!name || !phone || !service || !slotAt) {
-    return json({ error: "أكمل بيانات الحجز" }, { status: 400 });
+    return json({ error: "كمّل بيانات الحجز" }, { status: 400 });
   }
 
   const slot = new Date(slotAt);
   if (Number.isNaN(slot.getTime())) {
-    return json({ error: "ميعاد غير صالح" }, { status: 400 });
+    return json({ error: "الميعاد مش مظبوط" }, { status: 400 });
   }
 
   const conflict = await sql<{ id: string }>(
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     [slot.toISOString(), shop.shopId],
   );
   if (conflict[0]) {
-    return json({ error: "الميعاد ده محجوز بالفعل" }, { status: 409 });
+    return json({ error: "الميعاد ده محجوز" }, { status: 409 });
   }
 
   let client = (
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
         )
       )[0];
     } catch {
-      return json({ error: "الرقم مستخدم بالفعل" }, { status: 409 });
+      return json({ error: "الرقم ده متسجل قبل كده" }, { status: 409 });
     }
   } else {
     client = (
@@ -111,10 +111,10 @@ export async function POST(request: Request) {
     [
       client.id,
       "تذكير بميعاد الحلاقة",
-      `موعد ${service} بكرة الساعة ${slot.toLocaleTimeString("ar-EG", {
+      `ميعاد ${service} بكرة الساعة ${slot.toLocaleTimeString("ar-EG", {
         hour: "numeric",
         minute: "2-digit",
-      })} — متنساش تيجي`,
+      })} — متنساش تيجي في معادك`,
       reminderAt.toISOString(),
       shop.shopId,
     ],
@@ -134,7 +134,7 @@ export async function PATCH(request: Request) {
   };
 
   if (!body.id) {
-    return json({ error: "معرّف الحجز مطلوب" }, { status: 400 });
+    return json({ error: "مفيش رقم للحجز" }, { status: 400 });
   }
 
   if (body.completeVisit) {
@@ -149,7 +149,7 @@ export async function PATCH(request: Request) {
     )[0];
 
     if (!booking) {
-      return json({ error: "الحجز غير موجود" }, { status: 404 });
+      return json({ error: "مفيش حجز بالرقم ده" }, { status: 404 });
     }
 
     const client = (
@@ -166,7 +166,7 @@ export async function PATCH(request: Request) {
     )[0];
 
     if (!client) {
-      return json({ error: "الزبون غير موجود" }, { status: 404 });
+      return json({ error: "مفيش زبون بالرقم ده" }, { status: 404 });
     }
 
     if (client.loyalty_stamps === 0) {
@@ -175,8 +175,8 @@ export async function PATCH(request: Request) {
          values ($1, 'loyalty', $2, $3, 'sent', now(), $4)`,
         [
           client.id,
-          "حلاقة مجانية",
-          `${client.name} وصل لـ 10 نقاط ولاء — يستحق حلاقة مجانية في الزيارة الجاية`,
+          "قصة ببلاش",
+          `${client.name} خلّص 10 نقط — يستاهل قصة ببلاش المرة الجاية`,
           shop.shopId,
         ],
       );
@@ -186,7 +186,7 @@ export async function PATCH(request: Request) {
   }
 
   if (!body.status) {
-    return json({ error: "الحالة مطلوبة" }, { status: 400 });
+    return json({ error: "اختار الحالة" }, { status: 400 });
   }
 
   const booking = (
@@ -200,7 +200,7 @@ export async function PATCH(request: Request) {
   )[0];
 
   if (!booking) {
-    return json({ error: "الحجز غير موجود" }, { status: 404 });
+    return json({ error: "مفيش حجز بالرقم ده" }, { status: 404 });
   }
 
   return json({ booking });

@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const phone = searchParams.get("phone")?.trim().replace(/\s+/g, "") ?? "";
 
   if (!phone) {
-    return json({ error: "رقم الموبايل مطلوب" }, { status: 400 });
+    return json({ error: "اكتب رقم الموبايل" }, { status: 400 });
   }
 
   const client = (
@@ -27,7 +27,7 @@ export async function GET(request: Request) {
   )[0];
 
   if (!client) {
-    return json({ error: "مفيش كارت مرتبط بالرقم ده" }, { status: 404 });
+    return json({ error: "مفيش كارت على الرقم ده" }, { status: 404 });
   }
 
   return json({
@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   const phone = body.phone?.trim().replace(/\s+/g, "") ?? "";
 
   if (!phone) {
-    return json({ error: "رقم الموبايل مطلوب" }, { status: 400 });
+    return json({ error: "اكتب رقم الموبايل" }, { status: 400 });
   }
 
   const client = (
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   )[0];
 
   if (!client) {
-    return json({ error: "مفيش كارت مرتبط بالرقم ده" }, { status: 404 });
+    return json({ error: "مفيش كارت على الرقم ده" }, { status: 404 });
   }
 
   if (!body.stamp) {
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
   )[0];
 
   if (!updated) {
-    return json({ error: "مفيش كارت مرتبط بالرقم ده" }, { status: 404 });
+    return json({ error: "مفيش كارت على الرقم ده" }, { status: 404 });
   }
 
   if (nextStamps === 0) {
@@ -85,8 +85,8 @@ export async function POST(request: Request) {
        values ($1, 'loyalty', $2, $3, 'sent', now(), $4)`,
       [
         updated.id,
-        "حلاقة مجانية FREE CUT",
-        `${updated.name} كمّل ${LOYALTY_GOAL} زيارات — يستحق حلاقة مجانية`,
+        "قصة ببلاش",
+        `${updated.name} خلّص ${LOYALTY_GOAL} زيارات — يستاهل قصة ببلاش`,
         shop.shopId,
       ],
     );

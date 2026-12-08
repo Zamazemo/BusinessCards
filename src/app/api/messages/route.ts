@@ -52,8 +52,8 @@ export async function POST(request: Request) {
          returning id, client_id, kind, title, body, status, scheduled_for::text, sent_at::text, created_at::text`,
         [
           client.id,
-          "كل سنة وأنت طيب!",
-          `مستنيينك في المحل يا ${client.name}، وعندك خصم 20% بمناسبة عيد ميلادك`,
+          "كل سنة وإنت طيب!",
+          `مستنيينك في المحل يا ${client.name}، وعندك خصم 20% على عيد ميلادك`,
           shop.shopId,
         ],
       );
@@ -102,5 +102,5 @@ export async function POST(request: Request) {
     return json({ sent, count: sent.length });
   }
 
-  return json({ error: "إجراء غير معروف" }, { status: 400 });
+  return json({ error: "الأمر ده مش معروف" }, { status: 400 });
 }

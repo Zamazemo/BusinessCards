@@ -34,13 +34,13 @@ export function LoyaltyCardView() {
       const data = await res.json();
       if (!res.ok) {
         setClient(null);
-        setError(data.error || "مش لاقي الكارت");
+        setError(data.error || "مش لاقي الكارت على الرقم ده");
         return;
       }
       setClient(data.client);
       setFreeCutReady(Boolean(data.freeCutReady));
     } catch {
-      setError("حصل خطأ في الشبكة");
+      setError("في مشكلة في النت");
     } finally {
       setLoading(false);
     }
@@ -57,14 +57,14 @@ export function LoyaltyCardView() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "فشل ختم النقطة");
+        setError(data.error || "الختم ما تمّش");
         return;
       }
       setClient(data.client);
       setFreeCutReady(Boolean(data.freeCutReady));
       setJustStamped(Date.now());
     } catch {
-      setError("حصل خطأ في الشبكة");
+      setError("في مشكلة في النت");
     } finally {
       setLoading(false);
     }
@@ -97,7 +97,7 @@ export function LoyaltyCardView() {
         <div className="panel relative overflow-hidden rounded-2xl p-6 md:p-8">
           <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-wide text-flame">كارت الولاء</p>
+              <p className="text-xs font-semibold tracking-wide text-flame">كارت النقط</p>
               <h2 className="mt-2 text-3xl font-bold text-cream">{client.name}</h2>
               <p className="mt-1 font-mono text-sm text-cream/55">{client.phone}</p>
             </div>
@@ -105,7 +105,7 @@ export function LoyaltyCardView() {
               <p className="font-mono text-2xl text-flame">
                 {stamps}/{LOYALTY_GOAL}
               </p>
-              <p className="text-xs text-cream/55">نقاط</p>
+              <p className="text-xs text-cream/55">نقط</p>
             </div>
           </div>
 
@@ -137,24 +137,24 @@ export function LoyaltyCardView() {
 
           {freeCutReady || stamps === 0 && client.loyalty_stamps === 0 && justStamped ? (
             <div className="mt-6 rounded-2xl border border-flame/40 bg-flame/15 px-4 py-4 text-center">
-              <p className="text-2xl font-bold text-flame">قصة مجانية</p>
-              <p className="mt-1 text-sm text-cream-dim">الزبون كمّل الكارت ويستحق زيارة مجانية</p>
+              <p className="text-2xl font-bold text-flame">قصة ببلاش</p>
+              <p className="mt-1 text-sm text-cream-dim">الزبون خلّص الكارت، يستاهل قصة ببلاش</p>
             </div>
           ) : null}
 
           <button type="button" onClick={stamp} className="btn-primary mt-6 w-full sm:w-auto" disabled={loading}>
-            اختم زيارة النهاردة
+            اختم حلاقة النهارده
           </button>
         </div>
       ) : (
         <div className="panel rounded-2xl p-8 text-cream-dim">
           {demoPhone ? (
             <>
-              جرّب الرقم التجريبي <span className="font-mono text-flame">{demoPhone}</span> — بيانات
-              عينة لصالونك.
+              جرّب الرقم التجريبي <span className="font-mono text-flame">{demoPhone}</span> — داتا
+              تجريبية لصالونك.
             </>
           ) : (
-            "افتح الكارت برقم موبايل زبون في صالونك."
+            "افتح الكارت برقم موبايل زبون عندك."
           )}
         </div>
       )}

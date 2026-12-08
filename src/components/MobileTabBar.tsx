@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 const tabs = [
   { href: "/", label: "الرئيسية" },
   { href: "/book", label: "الحجز" },
-  { href: "/card", label: "الولاء" },
-  { href: "/dashboard", label: "اللوحة" },
+  { href: "/card", label: "الكارت" },
+  { href: "/dashboard", label: "الشغل" },
 ];
 
 export function MobileTabBar() {

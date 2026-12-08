@@ -2,32 +2,32 @@ import Link from "next/link";
 
 const modules = [
   {
-    title: "نقاط الولاء",
-    body: "كل زيارة بتتحسب. بعد 10 زيارات الزبون ياخد قصة مجانية.",
+    title: "كارت النقط",
+    body: "كل حلاقة بتتحسب. بعد 10 زيارات الزبون ياخد قصة ببلاش.",
     href: "/card",
     cta: "افتح الكارت",
   },
   {
-    title: "الحجز الإلكتروني",
+    title: "الحجز من الموبايل",
     body: "الزبون يختار الخدمة والميعاد من الموبايل، من غير طابور.",
     href: "/book",
     cta: "حجز موعد",
   },
   {
-    title: "تهاني المناسبات",
-    body: "في يوم عيد الميلاد توصله تهنئة وخصم محدد مسبقاً.",
+    title: "تهنئة عيد الميلاد",
+    body: "يوم عيد ميلاد الزبون توصله تهنئة وخصم 20%.",
     href: "/dashboard#birthdays",
-    cta: "الرسائل",
+    cta: "الرسايل",
   },
   {
     title: "العروض",
-    body: "ابعت عرض مناسبات لكل زبائن الصالون دفعة واحدة.",
+    body: "ابعت عرض لكل زباين الصالون مرة واحدة.",
     href: "/dashboard#campaigns",
-    cta: "إنشاء عرض",
+    cta: "اعمل عرض",
   },
   {
-    title: "تذكير المواعيد",
-    body: "تذكير قبل الموعد بيوم لتقليل الغياب.",
+    title: "تذكير الميعاد",
+    body: "تذكير قبل الميعاد بيوم عشان الناس ما تغيبش.",
     href: "/dashboard#reminders",
     cta: "التذكير",
   },
@@ -38,8 +38,8 @@ export function IdeaShowcase() {
     <section className="px-4 py-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 max-w-2xl">
-          <p className="text-sm font-semibold text-flame">الأدوات</p>
-          <h2 className="mt-2 text-2xl font-bold text-cream md:text-3xl">كل اللي محتاجه لإدارة الزبائن</h2>
+          <p className="text-sm font-semibold text-flame">اللي في التطبيق</p>
+          <h2 className="mt-2 text-2xl font-bold text-cream md:text-3xl">كل اللي محتاجه عشان تمسك الزباين</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {modules.map((item) => (

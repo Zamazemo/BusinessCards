@@ -18,7 +18,7 @@ export function DashboardApp() {
   const [simulated, setSimulated] = useState(false);
   const [campaignForm, setCampaignForm] = useState({
     title: "عرض خاص",
-    body: "عرض حصري لزبائن الصالون — احجز قبل ما الكراسي تخلص",
+    body: "عرض لزباين الصالون بس — احجز قبل ما الكراسي تخلص",
     discountPct: 15,
     occasion: "مناسبة",
   });
@@ -95,12 +95,12 @@ export function DashboardApp() {
     const data = await res.json();
     setBusy(false);
     if (!res.ok) {
-      setNotice(data.error || "فشل تحديث الزيارة");
+      setNotice(data.error || "التحديث ما تمّش");
       return;
     }
     setNotice(
       data.client?.loyalty_stamps === 0
-        ? `${data.client.name} خلّص الكارت — حلاقة مجانية جاهزة`
+        ? `${data.client.name} خلّص الكارت — قصة ببلاش جاهزة`
         : `اتختم لـ ${data.client.name} · ${data.client.loyalty_stamps}/10`,
     );
     await refresh();
@@ -115,7 +115,7 @@ export function DashboardApp() {
     });
     const data = await res.json();
     setBusy(false);
-    setNotice(`اتبعت ${data.count ?? 0} رسالة عيد ميلاد (محاكاة إرسال)`);
+    setNotice(`اتبعت ${data.count ?? 0} تهنئة عيد ميلاد (تجربة جوه التطبيق)`);
     await refresh();
   }
 
@@ -143,7 +143,7 @@ export function DashboardApp() {
     const data = await res.json();
     setBusy(false);
     if (!res.ok) {
-      setNotice(data.error || "فشل إرسال العرض");
+      setNotice(data.error || "العرض ما اتبعتش");
       return;
     }
     setNotice(`العرض وصل لـ ${data.sent} زبون`);
@@ -151,9 +151,9 @@ export function DashboardApp() {
   }
 
   const tabs: { id: Tab; label: string }[] = [
-    { id: "overview", label: "نظرة عامة" },
+    { id: "overview", label: "الملخص" },
     { id: "bookings", label: "الحجوزات" },
-    { id: "loyalty", label: "الولاء" },
+    { id: "loyalty", label: "النقط" },
     { id: "birthdays", label: "عيد الميلاد" },
     { id: "campaigns", label: "العروض" },
     { id: "reminders", label: "التذكير" },
@@ -162,8 +162,8 @@ export function DashboardApp() {
   if (unauthorized) {
     return (
       <div className="panel rounded-2xl p-8 text-center">
-        <h2 className="text-2xl font-bold text-cream">سجّل دخولك</h2>
-        <p className="mt-3 text-cream-dim">بيانات الصالون متاحة بس للحساب الموقع.</p>
+        <h2 className="text-2xl font-bold text-cream">ادخل على حسابك</h2>
+        <p className="mt-3 text-cream-dim">بيانات الصالون ظاهرة بس لحسابك.</p>
       </div>
     );
   }
@@ -171,9 +171,9 @@ export function DashboardApp() {
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-flame/25 bg-flame/10 px-4 py-3 text-sm text-cream-dim">
-        بيانات تجريبية لصالونك
+        داتا تجريبية لصالونك
         {viewerName ? ` · ${viewerName}` : ""}
-        {simulated ? " · المعاينة المحلية بتستخدم زائر تجريبي مش تسجيل دخول حقيقي" : ""}
+        {simulated ? " · هنا بنستخدم زائر تجريبي، مش دخول حقيقي" : ""}
       </div>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         {tabs.map((item) => (
@@ -198,11 +198,11 @@ export function DashboardApp() {
 
       {tab === "overview" ? (
         <div className="grid gap-4 md:grid-cols-3">
-          <Stat title="الزبائن" value={String(clients.length)} hint="قاعدة رجوع ثابتة" />
+          <Stat title="الزباين" value={String(clients.length)} hint="ناس بترجع" />
           <Stat title="حجوزات جاية" value={String(upcoming.length)} hint="من غير انتظار" />
-          <Stat title="رسائل في الطابور" value={String(messages.filter((m) => m.status === "queued").length)} hint="تذكير + مناسبات" />
+          <Stat title="رسايل مستنية" value={String(messages.filter((m) => m.status === "queued").length)} hint="تذكير وتهنئة" />
           <div className="panel rounded-2xl p-5 md:col-span-3">
-            <h3 className="text-xl font-bold">أحدث الزبائن</h3>
+            <h3 className="text-xl font-bold">آخر الزباين</h3>
             <div className="mt-4 divide-y divide-cream/10">
               {clients.slice(0, 5).map((client) => (
                 <div key={client.id} className="flex items-center justify-between gap-3 py-3 text-sm">
@@ -220,7 +220,7 @@ export function DashboardApp() {
 
       {tab === "bookings" ? (
         <div className="panel rounded-2xl p-5">
-          <h3 className="text-xl font-bold">جدول الحجوزات</h3>
+          <h3 className="text-xl font-bold">الحجوزات</h3>
           <div className="mt-4 space-y-3">
             {bookings.length === 0 ? (
               <p className="text-cream-dim">مفيش حجوزات لسه.</p>
@@ -243,8 +243,8 @@ export function DashboardApp() {
                       })}
                     </p>
                     <p className="mt-1 font-mono text-xs text-cream/40">
-                      {booking.status}
-                      {booking.reminded ? " · reminded" : ""}
+                      {bookingStatusLabel(booking.status)}
+                      {booking.reminded ? " · اتبعتله تذكير" : ""}
                     </p>
                   </div>
                   {booking.status === "confirmed" ? (
@@ -254,7 +254,7 @@ export function DashboardApp() {
                       disabled={busy}
                       onClick={() => completeVisit(booking.id)}
                     >
-                      خلّصت الزيارة + نقطة
+                      خلّصت الحلاقة + نقطة
                     </button>
                   ) : null}
                 </div>
@@ -266,7 +266,7 @@ export function DashboardApp() {
 
       {tab === "loyalty" ? (
         <div className="panel rounded-2xl p-5">
-          <h3 className="text-xl font-bold">كارتات الولاء</h3>
+          <h3 className="text-xl font-bold">كروت النقط</h3>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             {clients.map((client) => (
               <div key={client.id} className="rounded-2xl border border-cream/10 bg-ink-deep/40 p-4">
@@ -281,7 +281,7 @@ export function DashboardApp() {
                   />
                 </div>
                 {client.loyalty_stamps >= 10 ? (
-                  <p className="mt-2 text-sm text-flame">جاهز لحلاقة مجانية</p>
+                  <p className="mt-2 text-sm text-flame">يستاهل قصة ببلاش</p>
                 ) : null}
               </div>
             ))}
@@ -293,9 +293,9 @@ export function DashboardApp() {
         <div id="birthdays" className="panel space-y-4 rounded-2xl p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-xl font-bold">رسائل عيد الميلاد</h3>
+              <h3 className="text-xl font-bold">تهنئة عيد الميلاد</h3>
               <p className="mt-1 text-sm text-cream-dim">
-                كل سنة وأنت طيب + خصم 20% — الإرسال هنا محاكاة جوه التطبيق.
+                كل سنة وإنت طيب وخصم 20% — البعت هنا تجربة جوه التطبيق.
               </p>
             </div>
             <button type="button" className="btn-primary w-full sm:w-auto" disabled={busy} onClick={runBirthdays}>
@@ -303,9 +303,9 @@ export function DashboardApp() {
             </button>
           </div>
           <div className="rounded-2xl border border-cream/10 bg-ink-deep/40 p-4">
-            <p className="text-sm text-cream/70">قرب عيد ميلادهم</p>
+            <p className="text-sm text-cream/70">عيد ميلادهم قريب</p>
             {birthdaySoon.length === 0 ? (
-              <p className="mt-2 text-cream-dim">مفيش حد قريب النهارده في البيانات التجريبية.</p>
+              <p className="mt-2 text-cream-dim">مفيش حد عيد ميلاده النهارده في الداتا التجريبية.</p>
             ) : (
               <ul className="mt-2 space-y-2">
                 {birthdaySoon.map((client) => (
@@ -335,7 +335,7 @@ export function DashboardApp() {
               />
             </label>
             <label className="block space-y-2 text-sm">
-              <span>نص الرسالة</span>
+              <span>الكلام</span>
               <textarea
                 className="input-field min-h-28"
                 value={campaignForm.body}
@@ -353,7 +353,7 @@ export function DashboardApp() {
                 />
               </label>
               <label className="block space-y-2 text-sm">
-                <span>نسبة الخصم</span>
+                <span>الخصم %</span>
                 <input
                   type="number"
                   min={0}
@@ -367,18 +367,18 @@ export function DashboardApp() {
               </label>
             </div>
             <button type="submit" className="btn-primary w-full sm:w-auto" disabled={busy}>
-              ابعت لكل الزبائن
+              ابعت لكل الزباين
             </button>
           </form>
           <div className="panel rounded-2xl p-5">
-            <h3 className="text-xl font-bold">العروض السابقة</h3>
+            <h3 className="text-xl font-bold">العروض اللي فاتت</h3>
             <div className="mt-4 space-y-3">
               {campaigns.map((campaign) => (
                 <div key={campaign.id} className="rounded-2xl border border-cream/10 bg-ink-deep/40 p-4">
                   <p className="text-cream">{campaign.title}</p>
                   <p className="mt-1 text-sm text-cream-dim">{campaign.body}</p>
                   <p className="mt-2 font-mono text-xs text-flame">
-                    {campaign.occasion} · -{campaign.discount_pct}% · {campaign.audience_count} زبون
+                    {campaign.occasion} · -{campaign.discount_pct}% · {campaign.audience_count} زباين
                   </p>
                 </div>
               ))}
@@ -391,13 +391,13 @@ export function DashboardApp() {
         <div id="reminders" className="panel space-y-4 rounded-2xl p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-xl font-bold">تذكير المواعيد</h3>
+              <h3 className="text-xl font-bold">تذكير الميعاد</h3>
               <p className="mt-1 text-sm text-cream-dim">
-                رسائل «موعد حلاقتك بكرة» بتتجهز مع كل حجز.
+                رسالة «ميعاد حلاقتك بكرة» بتتجهز مع كل حجز.
               </p>
             </div>
             <button type="button" className="btn-primary w-full sm:w-auto" disabled={busy} onClick={sendReminders}>
-              أرسل التذكيرات المستحقة
+              ابعت التذكير المستحق
             </button>
           </div>
           <MessageList messages={messages.filter((m) => m.kind === "reminder" || m.kind === "loyalty")} />
@@ -419,7 +419,7 @@ function Stat({ title, value, hint }: { title: string; value: string; hint: stri
 
 function MessageList({ messages }: { messages: Message[] }) {
   if (messages.length === 0) {
-    return <p className="text-cream-dim">مفيش رسائل هنا لسه.</p>;
+    return <p className="text-cream-dim">مفيش رسايل هنا لسه.</p>;
   }
   return (
     <div className="space-y-3">
@@ -427,14 +427,37 @@ function MessageList({ messages }: { messages: Message[] }) {
         <div key={message.id} className="rounded-2xl border border-cream/10 bg-ink-deep/40 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-cream">{message.title}</p>
-            <span className="font-mono text-xs text-flame">{message.status}</span>
+            <span className="font-mono text-xs text-flame">{messageStatusLabel(message.status)}</span>
           </div>
           <p className="mt-1 text-sm text-cream-dim">{message.body}</p>
           <p className="mt-2 font-mono text-xs text-cream/40">
-            {message.client_name || "بدون زبون"} · {message.kind}
+            {message.client_name || "من غير زبون"} · {messageKindLabel(message.kind)}
           </p>
         </div>
       ))}
     </div>
   );
+}
+
+function bookingStatusLabel(status: Booking["status"]) {
+  if (status === "confirmed") return "جاي";
+  if (status === "completed") return "خلصت";
+  if (status === "cancelled") return "اتلغى";
+  if (status === "no_show") return "ما جاش";
+  return status;
+}
+
+function messageStatusLabel(status: Message["status"]) {
+  if (status === "queued") return "لسه";
+  if (status === "sent") return "اتبعت";
+  if (status === "failed") return "ما وصلتش";
+  return status;
+}
+
+function messageKindLabel(kind: Message["kind"]) {
+  if (kind === "birthday") return "عيد ميلاد";
+  if (kind === "reminder") return "تذكير";
+  if (kind === "offer") return "عرض";
+  if (kind === "loyalty") return "نقط";
+  return kind;
 }

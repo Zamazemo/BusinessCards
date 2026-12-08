@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/", label: "الرئيسية" },
   { href: "/book", label: "الحجز" },
-  { href: "/card", label: "الولاء" },
-  { href: "/dashboard", label: "لوحة التحكم" },
+  { href: "/card", label: "الكارت" },
+  { href: "/dashboard", label: "شغل الصالون" },
 ];
 
 export function SiteNav() {

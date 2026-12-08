@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   const occasion = body.occasion?.trim() || "مناسبة";
 
   if (!title || !message) {
-    return json({ error: "عنوان الرسالة والنص مطلوبان" }, { status: 400 });
+    return json({ error: "اكتب عنوان العرض والكلام" }, { status: 400 });
   }
 
   const clients = await sql<Client>(

@@ -64,7 +64,7 @@ export async function ensureSampleData(shopId: string) {
      values ($1, $2, $3, $4, $5, $6)`,
     [
       "عرض العيد",
-      "خصم خاص بمناسبة العيد — احجز قبل ما الكراسي تتحجز!",
+      "خصم العيد — احجز قبل ما الكراسي تتملى!",
       15,
       "عيد",
       rows.length,
@@ -75,8 +75,8 @@ export async function ensureSampleData(shopId: string) {
   await sql(
     `insert into messages (client_id, kind, title, body, status, scheduled_for, sent_at, owner_id)
      values
-       ($1, 'birthday', 'كل سنة وأنت طيب!', 'مستنيينك في المحل، وعندك خصم 20% بمناسبة عيد ميلادك', 'queued', now(), null, $4),
-       ($2, 'reminder', 'موعد حلاقتك بكرة', 'موعد حلاقتك بكرة الساعة 6:00 مساءً — متنساش تيجي في معادك', 'queued', $3::timestamptz, null, $4)`,
+       ($1, 'birthday', 'كل سنة وإنت طيب!', 'مستنيينك في المحل، وعندك خصم 20% على عيد ميلادك', 'queued', now(), null, $4),
+       ($2, 'reminder', 'ميعاد حلاقتك بكرة', 'ميعاد حلاقتك بكرة الساعة 6:00 مساءً — متنساش تيجي في معادك', 'queued', $3::timestamptz, null, $4)`,
     [rows[3].id, rows[0].id, tomorrow.toISOString(), shopId],
   );
 }

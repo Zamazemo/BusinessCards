@@ -45,7 +45,7 @@ export type Message = {
 
 export const SERVICES = [
   { id: "haircut", label: "قصة شعر", minutes: 30, price: 80 },
-  { id: "beard", label: "تشذيب لحية", minutes: 20, price: 40 },
+  { id: "beard", label: "تشذيب دقن", minutes: 20, price: 40 },
   { id: "full", label: "حلاقة كاملة", minutes: 45, price: 110 },
   { id: "kids", label: "حلاقة أطفال", minutes: 25, price: 60 },
 ] as const;
