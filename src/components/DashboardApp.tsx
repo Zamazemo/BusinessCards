@@ -13,6 +13,9 @@ export function DashboardApp() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [unauthorized, setUnauthorized] = useState(false);
+  const [viewerName, setViewerName] = useState("");
+  const [simulated, setSimulated] = useState(false);
   const [campaignForm, setCampaignForm] = useState({
     title: "عرض خاص",
     body: "عرض حصري لزبائن الصالون — احجز قبل ما الكراسي تخلص",
@@ -21,20 +24,40 @@ export function DashboardApp() {
   });
 
   const refresh = useCallback(async () => {
-    const [c, b, camp, m] = await Promise.all([
-      fetch("/api/clients").then((r) => r.json()),
-      fetch("/api/bookings").then((r) => r.json()),
-      fetch("/api/campaigns").then((r) => r.json()),
-      fetch("/api/messages").then((r) => r.json()),
+    const [cRes, bRes, campRes, mRes, meRes] = await Promise.all([
+      fetch("/api/clients"),
+      fetch("/api/bookings"),
+      fetch("/api/campaigns"),
+      fetch("/api/messages"),
+      fetch("/api/me"),
+    ]);
+    if ([cRes, bRes, campRes, mRes, meRes].some((res) => res.status === 401)) {
+      setUnauthorized(true);
+      return;
+    }
+    const [c, b, camp, m, me] = await Promise.all([
+      cRes.json(),
+      bRes.json(),
+      campRes.json(),
+      mRes.json(),
+      meRes.json(),
     ]);
     setClients(c.clients ?? []);
     setBookings(b.bookings ?? []);
     setCampaigns(camp.campaigns ?? []);
     setMessages(m.messages ?? []);
+    setViewerName(me.name ?? "");
+    setSimulated(Boolean(me.simulated));
   }, []);
 
   useEffect(() => {
-    void fetch("/api/bootstrap", { method: "POST" }).then(() => refresh());
+    void fetch("/api/bootstrap", { method: "POST" }).then((res) => {
+      if (res.status === 401) {
+        setUnauthorized(true);
+        return;
+      }
+      return refresh();
+    });
   }, [refresh]);
 
   useEffect(() => {
@@ -136,8 +159,22 @@ export function DashboardApp() {
     { id: "reminders", label: "التذكير" },
   ];
 
+  if (unauthorized) {
+    return (
+      <div className="panel rounded-[1.75rem] p-8 text-center">
+        <h2 className="font-display text-3xl text-cream">سجّل دخولك</h2>
+        <p className="mt-3 text-cream-dim">بيانات الصالون متاحة بس للحساب الموقع.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
+      <div className="rounded-2xl border border-flame/25 bg-flame/10 px-4 py-3 text-sm text-cream-dim">
+        بيانات تجريبية لصالونك
+        {viewerName ? ` · ${viewerName}` : ""}
+        {simulated ? " · المعاينة المحلية بتستخدم زائر تجريبي مش تسجيل دخول حقيقي" : ""}
+      </div>
       <div className="flex flex-wrap gap-2">
         {tabs.map((item) => (
           <button

@@ -63,6 +63,10 @@ export function BookingForm() {
         }),
       });
       const data = await res.json();
+      if (res.status === 401) {
+        setError("سجّل دخولك عشان تحجز");
+        return;
+      }
       if (!res.ok) {
         setError(data.error || "فشل الحجز");
         return;

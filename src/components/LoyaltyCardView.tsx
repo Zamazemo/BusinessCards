@@ -1,16 +1,29 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { LOYALTY_GOAL } from "@/lib/types";
 import type { Client } from "@/lib/types";
 
 export function LoyaltyCardView() {
-  const [phone, setPhone] = useState("01009876543");
+  const [phone, setPhone] = useState("");
+  const [demoPhone, setDemoPhone] = useState("");
   const [client, setClient] = useState<Client | null>(null);
   const [freeCutReady, setFreeCutReady] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [justStamped, setJustStamped] = useState<number | null>(null);
+
+  useEffect(() => {
+    void fetch("/api/bootstrap", { method: "POST" })
+      .then((res) => res.json())
+      .then((data: { demoPhone?: string }) => {
+        if (data.demoPhone) {
+          setDemoPhone(data.demoPhone);
+          setPhone((current) => current || data.demoPhone || "");
+        }
+      })
+      .catch(() => undefined);
+  }, []);
 
   async function lookup(event?: FormEvent) {
     event?.preventDefault();
@@ -134,8 +147,14 @@ export function LoyaltyCardView() {
         </div>
       ) : (
         <div className="panel rounded-[2rem] p-8 text-cream-dim">
-          جرّب الرقم التجريبي <span className="font-mono text-flame">01009876543</span> — عنده كارت
-          ممتليء تقريبًا.
+          {demoPhone ? (
+            <>
+              جرّب الرقم التجريبي <span className="font-mono text-flame">{demoPhone}</span> — بيانات
+              عينة لصالونك.
+            </>
+          ) : (
+            "افتح الكارت برقم موبايل زبون في صالونك."
+          )}
         </div>
       )}
     </div>
