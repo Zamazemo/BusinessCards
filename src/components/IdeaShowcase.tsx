@@ -39,7 +39,7 @@ export function IdeaShowcase() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 max-w-2xl">
           <p className="text-sm font-semibold text-flame">الأدوات</p>
-          <h2 className="mt-2 text-3xl font-bold text-cream">كل اللي محتاجه لإدارة الزبائن</h2>
+          <h2 className="mt-2 text-2xl font-bold text-cream md:text-3xl">كل اللي محتاجه لإدارة الزبائن</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {modules.map((item) => (

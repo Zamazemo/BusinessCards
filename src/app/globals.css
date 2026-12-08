@@ -16,12 +16,17 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   color: var(--cream);
   background: var(--ink);
   min-height: 100vh;
+  min-height: 100dvh;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -39,7 +44,8 @@ body {
   border-radius: 0.5rem;
   border: 1px solid #d6d1c7;
   background: #fff;
-  padding: 0.625rem 0.75rem;
+  padding: 0.75rem;
+  font-size: 16px;
   color: var(--cream);
   outline: none;
 }
@@ -57,9 +63,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   border-radius: 0.5rem;
   background: var(--flame);
-  padding: 0.625rem 1.1rem;
+  padding: 0.75rem 1.1rem;
   font-weight: 600;
   color: #fff;
 }
@@ -77,15 +84,21 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   border-radius: 0.5rem;
   border: 1px solid #d6d1c7;
-  padding: 0.625rem 1.1rem;
+  padding: 0.75rem 1.1rem;
   color: var(--cream);
   background: #fff;
 }
 
 .btn-ghost:hover {
   background: var(--panel-soft);
+}
+
+button,
+a {
+  touch-action: manipulation;
 }
 
 .stamp-pop {

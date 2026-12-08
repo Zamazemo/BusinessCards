@@ -82,7 +82,7 @@ export function BookingForm() {
   if (done) {
     const when = new Date(done.slotAt);
     return (
-      <div className="panel rounded-2xl p-8 text-center">
+      <div className="panel rounded-2xl p-6 text-center md:p-8">
         <p className="text-sm font-semibold text-flame">تم التأكيد</p>
         <h2 className="mt-3 text-3xl font-bold text-cream">تم الحجز</h2>
         <p className="mt-4 text-cream-dim">
@@ -98,7 +98,7 @@ export function BookingForm() {
         <p className="mt-2 text-sm text-mint">اتعمل تذكير تلقائي قبل الموعد بيوم</p>
         <button
           type="button"
-          className="btn-primary mt-8"
+          className="btn-primary mt-8 w-full sm:w-auto"
           onClick={() => {
             setDone(null);
             setName("");
@@ -114,9 +114,9 @@ export function BookingForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="panel space-y-6 rounded-2xl p-6 md:p-8">
+    <form onSubmit={onSubmit} className="panel space-y-6 rounded-2xl p-4 md:p-8">
       <div>
-        <h1 className="text-3xl font-bold text-cream">حجز موعد</h1>
+        <h1 className="text-2xl font-bold text-cream md:text-3xl">حجز موعد</h1>
         <p className="mt-2 text-cream-dim">اختار الخدمة والميعاد المتاح.</p>
       </div>
 
@@ -165,7 +165,7 @@ export function BookingForm() {
               key={item.id}
               type="button"
               onClick={() => setService(item.label)}
-              className={`rounded-2xl border px-4 py-3 text-right transition ${
+              className={`min-h-14 rounded-xl border px-4 py-3 text-right transition ${
                 service === item.label
                   ? "border-flame bg-flame/15 text-cream"
                   : "border-cream/10 bg-ink-deep/40 text-cream/80 hover:border-cream/25"
@@ -187,16 +187,16 @@ export function BookingForm() {
             <span className="font-mono text-xs text-flame">{selectedLabel}</span>
           ) : null}
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {slots.map((slot) => (
             <button
               key={slot.iso}
               type="button"
               disabled={!slot.available}
               onClick={() => setSelected(slot.iso)}
-              className={`rounded-xl px-3 py-2 font-mono text-sm transition ${
+              className={`min-h-11 rounded-xl px-2 py-2 font-mono text-sm transition ${
                 selected === slot.iso
-                  ? "bg-flame text-ink"
+                  ? "bg-flame text-white"
                   : slot.available
                     ? "bg-panel-soft text-cream hover:bg-cream/10"
                     : "cursor-not-allowed bg-ink-deep/40 text-cream/25 line-through"
@@ -208,7 +208,7 @@ export function BookingForm() {
         </div>
       </div>
 
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
+      {error ? <p className="text-sm text-[#8F2D2D]">{error}</p> : null}
 
       <button type="submit" className="btn-primary w-full sm:w-auto" disabled={loading || !selected}>
         {loading ? "بيتحجز..." : "تأكيد الحجز"}

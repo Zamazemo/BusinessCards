@@ -175,13 +175,13 @@ export function DashboardApp() {
         {viewerName ? ` · ${viewerName}` : ""}
         {simulated ? " · المعاينة المحلية بتستخدم زائر تجريبي مش تسجيل دخول حقيقي" : ""}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         {tabs.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setTab(item.id)}
-            className={`rounded-md px-4 py-2 text-sm transition ${
+            className={`min-h-11 shrink-0 rounded-md px-4 py-2 text-sm transition ${
               tab === item.id ? "bg-flame text-white" : "bg-panel-soft text-cream-dim hover:text-cream"
             }`}
           >
@@ -250,7 +250,7 @@ export function DashboardApp() {
                   {booking.status === "confirmed" ? (
                     <button
                       type="button"
-                      className="btn-primary"
+                      className="btn-primary w-full sm:w-auto"
                       disabled={busy}
                       onClick={() => completeVisit(booking.id)}
                     >
@@ -298,7 +298,7 @@ export function DashboardApp() {
                 كل سنة وأنت طيب + خصم 20% — الإرسال هنا محاكاة جوه التطبيق.
               </p>
             </div>
-            <button type="button" className="btn-primary" disabled={busy} onClick={runBirthdays}>
+            <button type="button" className="btn-primary w-full sm:w-auto" disabled={busy} onClick={runBirthdays}>
               ابعت لعيد ميلاد النهارده
             </button>
           </div>
@@ -366,7 +366,7 @@ export function DashboardApp() {
                 />
               </label>
             </div>
-            <button type="submit" className="btn-primary" disabled={busy}>
+            <button type="submit" className="btn-primary w-full sm:w-auto" disabled={busy}>
               ابعت لكل الزبائن
             </button>
           </form>
@@ -396,7 +396,7 @@ export function DashboardApp() {
                 رسائل «موعد حلاقتك بكرة» بتتجهز مع كل حجز.
               </p>
             </div>
-            <button type="button" className="btn-primary" disabled={busy} onClick={sendReminders}>
+            <button type="button" className="btn-primary w-full sm:w-auto" disabled={busy} onClick={sendReminders}>
               أرسل التذكيرات المستحقة
             </button>
           </div>

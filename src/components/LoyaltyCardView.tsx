@@ -82,15 +82,16 @@ export function LoyaltyCardView() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="01xxxxxxxxx"
+            inputMode="tel"
             required
           />
         </label>
-        <button type="submit" className="btn-primary" disabled={loading}>
+        <button type="submit" className="btn-primary w-full sm:w-auto" disabled={loading}>
           افتح الكارت
         </button>
       </form>
 
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
+      {error ? <p className="text-sm text-[#8F2D2D]">{error}</p> : null}
 
       {client ? (
         <div className="panel relative overflow-hidden rounded-2xl p-6 md:p-8">
@@ -108,7 +109,7 @@ export function LoyaltyCardView() {
             </div>
           </div>
 
-          <div className="grid grid-cols-5 gap-3">
+          <div className="grid grid-cols-5 gap-1.5 sm:gap-3">
             {Array.from({ length: LOYALTY_GOAL }).map((_, index) => {
               const filled = index < stamps;
               const isLatest = filled && index === stamps - 1 && justStamped;
@@ -141,7 +142,7 @@ export function LoyaltyCardView() {
             </div>
           ) : null}
 
-          <button type="button" onClick={stamp} className="btn-primary mt-6" disabled={loading}>
+          <button type="button" onClick={stamp} className="btn-primary mt-6 w-full sm:w-auto" disabled={loading}>
             اختم زيارة النهاردة
           </button>
         </div>
