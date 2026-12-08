@@ -161,8 +161,8 @@ export function DashboardApp() {
 
   if (unauthorized) {
     return (
-      <div className="panel rounded-[1.75rem] p-8 text-center">
-        <h2 className="font-display text-3xl text-cream">سجّل دخولك</h2>
+      <div className="panel rounded-2xl p-8 text-center">
+        <h2 className="text-2xl font-bold text-cream">سجّل دخولك</h2>
         <p className="mt-3 text-cream-dim">بيانات الصالون متاحة بس للحساب الموقع.</p>
       </div>
     );
@@ -181,8 +181,8 @@ export function DashboardApp() {
             key={item.id}
             type="button"
             onClick={() => setTab(item.id)}
-            className={`rounded-full px-4 py-2 text-sm transition ${
-              tab === item.id ? "bg-flame text-ink" : "bg-cream/5 text-cream/75 hover:bg-cream/10"
+            className={`rounded-md px-4 py-2 text-sm transition ${
+              tab === item.id ? "bg-flame text-white" : "bg-panel-soft text-cream-dim hover:text-cream"
             }`}
           >
             {item.label}
@@ -201,8 +201,8 @@ export function DashboardApp() {
           <Stat title="الزبائن" value={String(clients.length)} hint="قاعدة رجوع ثابتة" />
           <Stat title="حجوزات جاية" value={String(upcoming.length)} hint="من غير انتظار" />
           <Stat title="رسائل في الطابور" value={String(messages.filter((m) => m.status === "queued").length)} hint="تذكير + مناسبات" />
-          <div className="panel rounded-[1.75rem] p-5 md:col-span-3">
-            <h3 className="font-display text-2xl">أحدث الزبائن</h3>
+          <div className="panel rounded-2xl p-5 md:col-span-3">
+            <h3 className="text-xl font-bold">أحدث الزبائن</h3>
             <div className="mt-4 divide-y divide-cream/10">
               {clients.slice(0, 5).map((client) => (
                 <div key={client.id} className="flex items-center justify-between gap-3 py-3 text-sm">
@@ -219,8 +219,8 @@ export function DashboardApp() {
       ) : null}
 
       {tab === "bookings" ? (
-        <div className="panel rounded-[1.75rem] p-5">
-          <h3 className="font-display text-2xl">جدول الحجوزات</h3>
+        <div className="panel rounded-2xl p-5">
+          <h3 className="text-xl font-bold">جدول الحجوزات</h3>
           <div className="mt-4 space-y-3">
             {bookings.length === 0 ? (
               <p className="text-cream-dim">مفيش حجوزات لسه.</p>
@@ -265,8 +265,8 @@ export function DashboardApp() {
       ) : null}
 
       {tab === "loyalty" ? (
-        <div className="panel rounded-[1.75rem] p-5">
-          <h3 className="font-display text-2xl">كارتات الولاء</h3>
+        <div className="panel rounded-2xl p-5">
+          <h3 className="text-xl font-bold">كارتات الولاء</h3>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             {clients.map((client) => (
               <div key={client.id} className="rounded-2xl border border-cream/10 bg-ink-deep/40 p-4">
@@ -290,10 +290,10 @@ export function DashboardApp() {
       ) : null}
 
       {tab === "birthdays" ? (
-        <div id="birthdays" className="panel space-y-4 rounded-[1.75rem] p-5">
+        <div id="birthdays" className="panel space-y-4 rounded-2xl p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-display text-2xl">رسائل عيد الميلاد</h3>
+              <h3 className="text-xl font-bold">رسائل عيد الميلاد</h3>
               <p className="mt-1 text-sm text-cream-dim">
                 كل سنة وأنت طيب + خصم 20% — الإرسال هنا محاكاة جوه التطبيق.
               </p>
@@ -323,8 +323,8 @@ export function DashboardApp() {
 
       {tab === "campaigns" ? (
         <div id="campaigns" className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          <form onSubmit={sendCampaign} className="panel space-y-4 rounded-[1.75rem] p-5">
-            <h3 className="font-display text-2xl">عرض حصري</h3>
+          <form onSubmit={sendCampaign} className="panel space-y-4 rounded-2xl p-5">
+            <h3 className="text-xl font-bold">عرض جديد</h3>
             <label className="block space-y-2 text-sm">
               <span>عنوان العرض</span>
               <input
@@ -370,8 +370,8 @@ export function DashboardApp() {
               ابعت لكل الزبائن
             </button>
           </form>
-          <div className="panel rounded-[1.75rem] p-5">
-            <h3 className="font-display text-2xl">العروض السابقة</h3>
+          <div className="panel rounded-2xl p-5">
+            <h3 className="text-xl font-bold">العروض السابقة</h3>
             <div className="mt-4 space-y-3">
               {campaigns.map((campaign) => (
                 <div key={campaign.id} className="rounded-2xl border border-cream/10 bg-ink-deep/40 p-4">
@@ -388,10 +388,10 @@ export function DashboardApp() {
       ) : null}
 
       {tab === "reminders" ? (
-        <div id="reminders" className="panel space-y-4 rounded-[1.75rem] p-5">
+        <div id="reminders" className="panel space-y-4 rounded-2xl p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-display text-2xl">تذكير بالميعاد</h3>
+              <h3 className="text-xl font-bold">تذكير المواعيد</h3>
               <p className="mt-1 text-sm text-cream-dim">
                 رسائل «موعد حلاقتك بكرة» بتتجهز مع كل حجز.
               </p>
@@ -409,9 +409,9 @@ export function DashboardApp() {
 
 function Stat({ title, value, hint }: { title: string; value: string; hint: string }) {
   return (
-    <div className="panel rounded-[1.75rem] p-5">
+    <div className="panel rounded-2xl p-5">
       <p className="text-sm text-cream/55">{title}</p>
-      <p className="mt-2 font-mono text-4xl text-flame">{value}</p>
+      <p className="mt-2 font-mono text-3xl font-semibold text-flame">{value}</p>
       <p className="mt-2 text-sm text-cream-dim">{hint}</p>
     </div>
   );

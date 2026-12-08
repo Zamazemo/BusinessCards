@@ -4,20 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/", label: "الفكرة" },
-  { href: "/book", label: "احجز" },
-  { href: "/card", label: "كارت الولاء" },
-  { href: "/dashboard", label: "لوحة الحلاق" },
+  { href: "/", label: "الرئيسية" },
+  { href: "/book", label: "الحجز" },
+  { href: "/card", label: "الولاء" },
+  { href: "/dashboard", label: "لوحة التحكم" },
 ];
 
 export function SiteNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="site-nav sticky top-0 z-40 border-b border-cream/10 bg-ink/80 backdrop-blur-md">
+    <nav className="sticky top-0 z-40 border-b border-[#e4e0d8] bg-ink-deep/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="brand-mark font-display text-xl tracking-wide text-cream">
-          حلاق
+        <Link href="/" className="text-lg font-bold tracking-tight text-cream">
+          صالونك
         </Link>
         <div className="flex flex-wrap items-center justify-end gap-1 text-sm">
           {links.map((link) => {
@@ -26,10 +26,8 @@ export function SiteNav() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-3 py-1.5 transition ${
-                  active
-                    ? "bg-flame text-ink"
-                    : "text-cream/75 hover:bg-cream/10 hover:text-cream"
+                className={`rounded-md px-3 py-1.5 transition ${
+                  active ? "bg-flame text-white" : "text-cream-dim hover:bg-panel-soft hover:text-cream"
                 }`}
               >
                 {link.label}

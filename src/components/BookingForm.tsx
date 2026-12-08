@@ -82,9 +82,9 @@ export function BookingForm() {
   if (done) {
     const when = new Date(done.slotAt);
     return (
-      <div className="panel rounded-[2rem] p-8 text-center">
-        <p className="font-mono text-sm text-flame">Booked ✓</p>
-        <h2 className="mt-3 font-display text-4xl text-cream">تم الحجز</h2>
+      <div className="panel rounded-2xl p-8 text-center">
+        <p className="text-sm font-semibold text-flame">تم التأكيد</p>
+        <h2 className="mt-3 text-3xl font-bold text-cream">تم الحجز</h2>
         <p className="mt-4 text-cream-dim">
           {done.service} —{" "}
           {when.toLocaleString("ar-EG", {
@@ -95,7 +95,7 @@ export function BookingForm() {
             minute: "2-digit",
           })}
         </p>
-        <p className="mt-2 text-sm text-mint">اتعمل تذكير تلقائي قبل الموعد بيوم · انتظار 0 دقيقة</p>
+        <p className="mt-2 text-sm text-mint">اتعمل تذكير تلقائي قبل الموعد بيوم</p>
         <button
           type="button"
           className="btn-primary mt-8"
@@ -114,10 +114,10 @@ export function BookingForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="panel space-y-6 rounded-[2rem] p-6 md:p-8">
+    <form onSubmit={onSubmit} className="panel space-y-6 rounded-2xl p-6 md:p-8">
       <div>
-        <h1 className="font-display text-4xl text-cream">حجز بالموبايل</h1>
-        <p className="mt-2 text-cream-dim">اختار الخدمة والميعاد من غير طابور.</p>
+        <h1 className="text-3xl font-bold text-cream">حجز موعد</h1>
+        <p className="mt-2 text-cream-dim">اختار الخدمة والميعاد المتاح.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -182,7 +182,7 @@ export function BookingForm() {
 
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-cream/80">Book a time</p>
+          <p className="text-sm text-cream/80">المواعيد المتاحة</p>
           {selectedLabel ? (
             <span className="font-mono text-xs text-flame">{selectedLabel}</span>
           ) : null}
@@ -211,7 +211,7 @@ export function BookingForm() {
       {error ? <p className="text-sm text-red-300">{error}</p> : null}
 
       <button type="submit" className="btn-primary w-full sm:w-auto" disabled={loading || !selected}>
-        {loading ? "بيتحجز..." : "Confirm"}
+        {loading ? "بيتحجز..." : "تأكيد الحجز"}
       </button>
     </form>
   );

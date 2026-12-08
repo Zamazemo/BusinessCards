@@ -74,7 +74,7 @@ export function LoyaltyCardView() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={lookup} className="panel flex flex-col gap-3 rounded-[1.75rem] p-5 sm:flex-row sm:items-end">
+      <form onSubmit={lookup} className="panel flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-end">
         <label className="block flex-1 space-y-2 text-sm">
           <span>رقم موبايل الزبون</span>
           <input
@@ -93,11 +93,11 @@ export function LoyaltyCardView() {
       {error ? <p className="text-sm text-red-300">{error}</p> : null}
 
       {client ? (
-        <div className="panel relative overflow-hidden rounded-[2rem] p-6 md:p-8">
+        <div className="panel relative overflow-hidden rounded-2xl p-6 md:p-8">
           <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="font-mono text-xs tracking-[0.2em] text-flame">BARBER CARD</p>
-              <h2 className="mt-2 font-display text-4xl text-cream">{client.name}</h2>
+              <p className="text-xs font-semibold tracking-wide text-flame">كارت الولاء</p>
+              <h2 className="mt-2 text-3xl font-bold text-cream">{client.name}</h2>
               <p className="mt-1 font-mono text-sm text-cream/55">{client.phone}</p>
             </div>
             <div className="rounded-2xl bg-ink-deep/50 px-4 py-3 text-center">
@@ -119,7 +119,7 @@ export function LoyaltyCardView() {
                     filled
                       ? `border-flame bg-flame/20 text-flame ${isLatest ? "stamp-pop" : ""}`
                       : "border-dashed border-cream/20 text-cream/25"
-                  } flex items-center justify-center font-display text-lg`}
+                  } flex items-center justify-center text-lg font-bold`}
                 >
                   {filled ? "✂" : index + 1}
                 </div>
@@ -136,7 +136,7 @@ export function LoyaltyCardView() {
 
           {freeCutReady || stamps === 0 && client.loyalty_stamps === 0 && justStamped ? (
             <div className="mt-6 rounded-2xl border border-flame/40 bg-flame/15 px-4 py-4 text-center">
-              <p className="font-display text-2xl text-flame">حلاقة مجانية · FREE CUT</p>
+              <p className="text-2xl font-bold text-flame">قصة مجانية</p>
               <p className="mt-1 text-sm text-cream-dim">الزبون كمّل الكارت ويستحق زيارة مجانية</p>
             </div>
           ) : null}
@@ -146,7 +146,7 @@ export function LoyaltyCardView() {
           </button>
         </div>
       ) : (
-        <div className="panel rounded-[2rem] p-8 text-cream-dim">
+        <div className="panel rounded-2xl p-8 text-cream-dim">
           {demoPhone ? (
             <>
               جرّب الرقم التجريبي <span className="font-mono text-flame">{demoPhone}</span> — بيانات

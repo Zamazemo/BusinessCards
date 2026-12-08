@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   if (identity instanceof Response) return identity;
 
   return json({
-    name: identity.name || "حلاق",
+    name: identity.name || "صالونك",
     simulated: identity.simulated,
   });
 }
